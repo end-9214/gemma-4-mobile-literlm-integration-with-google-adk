@@ -7,21 +7,17 @@ from .tools import (
 
 try:
     from google.adk.agents import Agent
-    from google.adk.code_executors.built_in_code_executor import BuiltInCodeExecutor
 except ImportError:
     class Agent:  # type: ignore
-        def __init__(self, name: str, model: Any, description: str, instruction: str, tools: list, code_executor: Any = None):
+        def __init__(self, name: str, model: Any, description: str, instruction: str, tools: list):
             self.name = name
             self.model = model
             self.description = description
             self.instruction = instruction
             self.tools = tools
-            self.code_executor = code_executor
-    BuiltInCodeExecutor = None  # type: ignore
 
 
 def build_agent() -> Agent:
-    code_exec = BuiltInCodeExecutor() if BuiltInCodeExecutor is not None else None
     return Agent(
         name="gemma4_production_agent",
         model=model_config.get_model(),
@@ -35,7 +31,6 @@ def build_agent() -> Agent:
             execute_python_code,
             fetch_system_metrics,
         ],
-        code_executor=code_exec,
     )
 
 
