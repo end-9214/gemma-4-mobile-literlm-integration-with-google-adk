@@ -2,8 +2,6 @@ from typing import Any
 from .config import model_config
 from .tools import (
     fetch_system_metrics,
-    compute_addition,
-    compute_multiplication,
     execute_python_code,
 )
 
@@ -36,8 +34,6 @@ def build_agent() -> Agent:
         tools=[
             execute_python_code,
             fetch_system_metrics,
-            compute_addition,
-            compute_multiplication,
         ],
         code_executor=code_exec,
     )

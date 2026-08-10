@@ -16,16 +16,6 @@ def fetch_system_metrics() -> Dict[str, str]:
     }
 
 
-def compute_addition(a: float, b: float) -> float:
-    """Add two numbers together."""
-    return a + b
-
-
-def compute_multiplication(a: float, b: float) -> float:
-    """Multiply two numbers together."""
-    return a * b
-
-
 def execute_python_code(code: str) -> Dict[str, str]:
     """Execute Python code in an isolated sandbox environment and return stdout and stderr.
 
