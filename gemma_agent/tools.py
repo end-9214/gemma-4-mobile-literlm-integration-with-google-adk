@@ -30,12 +30,11 @@ def execute_python_code(code: str) -> Dict[str, str]:
         with open(script_path, "w", encoding="utf-8") as f:
             f.write(code)
 
-        # Isolated execution environment with restricted system path & isolated working directory
-        env = {
-            "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
-            "PYTHONPATH": sandbox_dir,
-            "PYTHONDONTWRITEBYTECODE": "1",
-        }
+        # Preserve sys.path so installed libraries (cloudinary, requests, etc.) can be imported
+        python_path = os.path.pathsep.join([sandbox_dir] + [p for p in sys.path if p])
+        env = dict(os.environ)
+        env["PYTHONPATH"] = python_path
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
 
         try:
             result = subprocess.run(
@@ -44,7 +43,7 @@ def execute_python_code(code: str) -> Dict[str, str]:
                 env=env,
                 capture_output=True,
                 text=True,
-                timeout=10,
+                timeout=30,  # 30 seconds for network operations like uploads/downloads
             )
             return {
                 "stdout": result.stdout if result.stdout else "(no output)",
@@ -54,7 +53,7 @@ def execute_python_code(code: str) -> Dict[str, str]:
         except subprocess.TimeoutExpired:
             return {
                 "stdout": "",
-                "stderr": "Error: Code execution timed out after 10 seconds.",
+                "stderr": "Error: Code execution timed out after 30 seconds.",
                 "returncode": "-1",
             }
         except Exception as e:
