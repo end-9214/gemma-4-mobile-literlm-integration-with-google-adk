@@ -1,0 +1,32 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environments
+litert-env/
+venv/
+.venv/
+env/
+
+# ADK & Session Storage
+.adk/
+.adk_history
+session.db
+*.db
+*.sqlite
+
+# Agent Skills & local artifacts
+skills-lock.json
+.agents/
+
+# Logs & temp files
+*.log
+/tmp/
+.env
+
+# System / IDE
+.DS_Store
+.vscode/
+.idea/

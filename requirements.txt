@@ -1,0 +1,5 @@
+google-adk==2.6.3
+litellm==1.96.0
+litert-lm==0.15.0
+fastapi==0.141.1
+uvicorn==0.52.1
