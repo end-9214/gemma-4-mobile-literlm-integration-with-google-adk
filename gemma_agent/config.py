@@ -33,14 +33,13 @@ class ModelConfig:
 
         if LiteLlm is not None:
             return LiteLlm(
-                model="openai/gemma-4-E2B-it",
+                model="openai/gemma-4-E2B-it::32768",
                 api_base=self.api_base,
                 api_key=self.api_key,
                 custom_llm_provider="openai",
                 drop_params=True,
-                max_tokens=1024,
             )
-        return "openai/gemma-4-E2B-it"
+        return "openai/gemma-4-E2B-it::32768"
 
 
 model_config = ModelConfig()

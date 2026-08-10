@@ -48,12 +48,6 @@ def execute_python_code(code: str) -> Dict[str, str]:
             stdout_str = result.stdout if result.stdout else "(no output)"
             stderr_str = result.stderr if result.stderr else "(no errors)"
 
-            # Truncate large tool outputs to prevent token context window overflow (>4096 tokens)
-            if len(stdout_str) > 1500:
-                stdout_str = stdout_str[:1500] + "\n... [Output truncated to stay within token context limits]"
-            if len(stderr_str) > 1500:
-                stderr_str = stderr_str[:1500] + "\n... [Stderr truncated to stay within token context limits]"
-
             return {
                 "stdout": stdout_str,
                 "stderr": stderr_str,
