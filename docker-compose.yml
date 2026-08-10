@@ -7,7 +7,7 @@ services:
       - "8000:8000"   # ADK Web UI
       - "9379:9379"   # LiteRT-LM OpenAI Server
     volumes:
-      - ~/.litert-lm:/root/.litert-lm
+      - /home/ubuntu/.litert-lm:/root/.litert-lm
     environment:
       - LOCAL_MODEL_API_BASE=http://localhost:9379/v1
       - LOCAL_MODEL_API_KEY=litert
